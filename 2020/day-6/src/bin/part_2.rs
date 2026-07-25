@@ -15,8 +15,8 @@ pub fn main() {
                     *count += 1;
                     acc
                 })
-                .into_iter()
-                .filter(|&(_, count)| count as usize == num_persons)
+                .values()
+                .filter(|&count| *count as usize == num_persons)
                 .count()
         })
         .sum();

@@ -1,4 +1,7 @@
-use std::{collections::HashSet, fmt};
+use std::{
+    collections::HashSet,
+    fmt::{self},
+};
 
 #[derive(Debug)]
 enum Instruction {
@@ -23,10 +26,10 @@ impl From<&str> for Instruction {
     fn from(value: &str) -> Self {
         let mut parts = value.trim().split_ascii_whitespace();
         let operation = parts.next().expect("Expected op");
+
         let arg: i32 = parts
             .next()
-            .expect("Expected operand")
-            .parse()
+            .and_then(|num| num.parse().ok())
             .expect("Invalid operand number");
 
         match operation {
